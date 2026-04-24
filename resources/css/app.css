@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-50: #eff8ff;
+    --color-brand-100: #dbeefe;
+    --color-brand-500: #2f6fed;
+    --color-brand-700: #224ca7;
+    --color-panel: #ffffff;
+    --color-shell: #f3f6fb;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    body {
+        background-image:
+            radial-gradient(circle at 12% 10%, rgb(59 130 246 / 0.12), transparent 35%),
+            radial-gradient(circle at 86% 2%, rgb(14 165 233 / 0.1), transparent 32%),
+            linear-gradient(160deg, #f8fbff 0%, #f2f6fb 45%, #eef3f8 100%);
+        min-height: 100vh;
+        color: #0f172a;
+    }
+
+    * {
+        scrollbar-color: #cbd5e1 transparent;
+        scrollbar-width: thin;
+    }
+}
+
+@layer components {
+    .radar-shell {
+        @apply mx-auto flex w-full max-w-7xl flex-col gap-6;
+    }
+
+    .radar-surface {
+        @apply rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur;
+    }
+
+    .radar-surface-soft {
+        @apply rounded-2xl border border-slate-200/70 bg-white/90 shadow-sm;
+    }
+
+    .radar-hero {
+        @apply relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8;
+    }
+
+    .radar-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(600px 180px at -10% -35%, rgb(59 130 246 / 0.2), transparent),
+            radial-gradient(300px 160px at 98% -45%, rgb(14 165 233 / 0.18), transparent);
+    }
+
+    .radar-section-title {
+        @apply font-display text-2xl font-semibold tracking-tight text-slate-900;
+    }
+
+    .radar-muted {
+        @apply text-sm text-slate-500;
+    }
+
+    .btn-base {
+        @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition duration-200 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-brand {
+        @apply inline-flex items-center justify-center rounded-xl bg-[color:var(--color-brand-500)] px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-[color:var(--color-brand-700)] disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-success {
+        @apply inline-flex items-center justify-center rounded-xl bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700 transition duration-200 hover:bg-emerald-200 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-warning {
+        @apply inline-flex items-center justify-center rounded-xl bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-700 transition duration-200 hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center rounded-xl bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-700 transition duration-200 hover:bg-rose-200 disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .form-field {
+        @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none ring-[color:var(--color-brand-100)] transition focus:ring-2;
+    }
+
+    .chip {
+        @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1;
+    }
+
+    .chip-neutral {
+        @apply inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200;
+    }
+
+    .chip-category {
+        @apply inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200;
+    }
+
+    .chip-signal {
+        @apply inline-flex items-center rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-700 ring-1 ring-cyan-200;
+    }
+
+    .chip-audience {
+        @apply inline-flex items-center rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-200;
+    }
+
+    .chip-impact-high {
+        @apply inline-flex items-center rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-200;
+    }
+
+    .chip-impact-medium {
+        @apply inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200;
+    }
+
+    .chip-impact-low {
+        @apply inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200;
+    }
+
+    .empty-state {
+        @apply rounded-2xl border border-dashed border-slate-300 bg-white/80 px-6 py-10 text-sm text-slate-500;
+    }
+
+    .stat-kpi {
+        @apply rounded-2xl border border-slate-200/70 bg-white/95 px-4 py-3 shadow-sm;
+    }
+
+    .skeleton {
+        @apply animate-pulse rounded-xl bg-slate-200/75;
+    }
+}
